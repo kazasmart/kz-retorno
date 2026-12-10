@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Sem scripts de fora, sem fontes, sem análise de visitas: a página não envia nada a ninguém. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CkMssaBDpizZjfom74lqTDLdYIcBtBEqmctZEe7M2Gc='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>KZ Gestão · retorno do Mercado Livre</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f5f4ef; --fg: #1d1c17; --muted: #6a675d; --line: #e2e0d7; --panel: #fff; --accent: #f5c400; --bad: #c0392b; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #12120e; --fg: #ecebe4; --muted: #a3a194; --line: #2c2b24; --panel: #1a1a15; --accent: #f7cb3d; --bad: #ee7a6c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
+  main { max-width: 640px; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+  .marca { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--accent); color: #1d1a0b; font-weight: 800; }
+  h1 { font-size: 1.3rem; margin: 14px 0 6px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  textarea { width: 100%; min-height: 110px; margin: 14px 0 10px; padding: 10px; border-radius: 8px; border: 1px solid var(--line);
+             background: var(--bg); color: var(--fg); font: 0.85rem/1.4 ui-monospace, Consolas, monospace; word-break: break-all; resize: vertical; }
+  button { background: var(--accent); color: #1d1a0b; border: 0; border-radius: 9px; padding: 10px 18px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+  .erro { color: var(--bad); font-weight: 600; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <span class="marca" aria-hidden="true">KZ</span>
+  <div id="ok" hidden>
+    <h1>Autorização recebida</h1>
+    <p>Copie o endereço abaixo e cole no KZ Gestão, em <b>Dados › Contas conectadas › Mercado Livre</b>, no campo
+      <b>"Endereço depois de autorizar"</b>.</p>
+    <textarea id="endereco" readonly aria-label="Endereço para colar no KZ"></textarea>
+    <button type="button" id="copiar">Copiar endereço</button>
+    <p class="muted" id="aviso" role="status"></p>
+    <p class="muted">O código vale só por alguns minutos e não serve sozinho: o KZ precisa da chave secreta e do verificador que
+      só ele tem no seu computador.</p>
+  </div>
+  <div id="negado" hidden>
+    <h1>Autorização não concluída</h1>
+    <p class="erro" id="motivo"></p>
+    <p>Volte ao KZ Gestão e clique em <b>Conectar</b> de novo.</p>
+  </div>
+  <div id="vazio" hidden>
+    <h1>Página de retorno do KZ Gestão</h1>
+    <p>Esta página só é usada ao conectar a conta do Mercado Livre no KZ Gestão. Comece pelo botão <b>Conectar</b> dentro do KZ.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var mostrar = function (id) { document.getElementById(id).hidden = false; };
+  if (q.get('code') && q.get('state')) {
+    var campo = document.getElementById('endereco');
+    campo.value = location.href;
+    mostrar('ok');
+    document.getElementById('copiar').addEventListener('click', function () {
+      var aviso = document.getElementById('aviso');
+      var feito = function () { aviso.textContent = 'Copiado. Agora cole no KZ.'; };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(campo.value).then(feito, function () { campo.select(); aviso.textContent = 'Selecionei o endereço: use Ctrl+C.'; });
+      } else { campo.select(); aviso.textContent = 'Selecionei o endereço: use Ctrl+C.'; }
+    });
+  } else if (q.get('error')) {
+    document.getElementById('motivo').textContent = q.get('error_description') || q.get('error');
+    mostrar('negado');
+  } else {
+    mostrar('vazio');
+  }
+})();
+</script>
+</body>
+</html>
