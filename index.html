@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <!-- Sem scripts de fora, sem fontes, sem análise de visitas: a página não envia nada a ninguém. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CkMssaBDpizZjfom74lqTDLdYIcBtBEqmctZEe7M2Gc='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>KZ Gestão · retorno do Mercado Livre</title>
+<title>KZ Retorno</title>
 <style>
   :root { color-scheme: light dark; --bg: #f5f4ef; --fg: #1d1c17; --muted: #6a675d; --line: #e2e0d7; --panel: #fff; --accent: #f5c400; --bad: #c0392b; }
   @media (prefers-color-scheme: dark) { :root { --bg: #12120e; --fg: #ecebe4; --muted: #a3a194; --line: #2c2b24; --panel: #1a1a15; --accent: #f7cb3d; --bad: #ee7a6c; } }
@@ -31,22 +31,21 @@
   <span class="marca" aria-hidden="true">KZ</span>
   <div id="ok" hidden>
     <h1>Autorização recebida</h1>
-    <p>Copie o endereço abaixo e cole no KZ Gestão, em <b>Dados › Contas conectadas › Mercado Livre</b>, no campo
+    <p>Copie o endereço abaixo e cole no sistema,
       <b>"Endereço depois de autorizar"</b>.</p>
     <textarea id="endereco" readonly aria-label="Endereço para colar no KZ"></textarea>
     <button type="button" id="copiar">Copiar endereço</button>
     <p class="muted" id="aviso" role="status"></p>
-    <p class="muted">O código vale só por alguns minutos e não serve sozinho: o KZ precisa da chave secreta e do verificador que
-      só ele tem no seu computador.</p>
+    <p class="muted">O código vale só por alguns minutos e não serve sozinho.</p>
   </div>
   <div id="negado" hidden>
     <h1>Autorização não concluída</h1>
     <p class="erro" id="motivo"></p>
-    <p>Volte ao KZ Gestão e clique em <b>Conectar</b> de novo.</p>
+    <p>Volte ao KZ e clique em <b>Conectar</b> de novo.</p>
   </div>
   <div id="vazio" hidden>
-    <h1>Página de retorno do KZ Gestão</h1>
-    <p>Esta página só é usada ao conectar a conta do Mercado Livre no KZ Gestão. Comece pelo botão <b>Conectar</b> dentro do KZ.</p>
+    <h1>Página de retorno do KZ</h1>
+    <p>Comece pelo botão <b>Conectar</b> dentro do KZ.</p>
   </div>
 </main>
 <script>
